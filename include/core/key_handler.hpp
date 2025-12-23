@@ -3,104 +3,43 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_keycode.h>
 #include <functional>
+#include <unordered_map>
 
 namespace core {
 
+    /**
+     * @enum KeyEvent
+     * @brief A mapping from SDL key codes to KeyEvent members
+     */
+    enum class KeyEvent : int {
+        s_key = SDLK_S,
+        a_key = SDLK_A,
+        w_key = SDLK_W,
+        d_key = SDLK_D,
+        none
+    };
+
+    /**
+     * @class KeyEventHandler 
+     * @brief Maps key events to registered callback functions
+     */
     class KeyEventHandler {
     public:
-
         /**
-         * @brief Default constructor for the KeyEventHandler class.
+         * @brief Constructs an instance of the KeyEventHandler class
          */
-        explicit KeyEventHandler() = default;
+        explicit KeyEventHandler() {};
 
         /**
-         * @brief Sets the callback function for moving down.
+         * @brief Binds a callback function to the given key event
          * 
-         * @param[in] callback The callback function to set.
-         * @param[in] code The SDL key code used to trigger the callback.
+         * @param[in] event The key event
+         * @param[in] callback The callback function to invoke on the key event
          */
-        void set_on_move_down(std::function<void()> callback, SDL_Keycode code = SDLK_S);
-
-        /**
-         * @brief Sets the callback function for jumping.
-         * 
-         * @param[in] callback The callback function to set.
-         * @param[in] code The SDL key code used to trigger the callback.
-         */
-        void set_on_jump(std::function<void()> callback, SDL_Keycode code = SDLK_W);
-
-        /**
-         * @brief Sets the callback function for moving left.
-         * 
-         * @param[in] callback The callback function to set.
-         * @param[in] code The SDL key code used to trigger the callback.
-         */
-        void set_on_move_left(std::function<void()> callback, SDL_Keycode code = SDLK_A);
-
-        /**
-         * @brief Sets the callback function for moving right.
-         * 
-         * @param[in] callback The callback function to set.
-         * @param[in] code The SDL key code used to trigger the callback.
-         */
-        void set_on_move_right(std::function<void()> callback, SDL_Keycode code = SDLK_D);
-
-        /**
-         * @brief Sets the callback function for using ability 1.
-         * 
-         * @param[in] callback The callback function to set.
-         * @param[in] code The SDL key code used to trigger the callback.
-         */
-        void set_on_key_ability_1(std::function<void()> callback, SDL_Keycode code = SDLK_H);
-
-        /**
-         * @brief Sets the callback function for using ability 2.
-         * 
-         * @param[in] callback The callback function to set.
-         * @param[in] code The SDL key code used to trigger the callback.
-         */
-        void set_on_key_ability_2(std::function<void()> callback, SDL_Keycode code = SDLK_J);
-
-        /**
-         * @brief Sets the callback function for using ability 3.
-         * 
-         * @param[in] callback The callback function to set.
-         * @param[in] code The SDL key code used to trigger the callback.
-         */
-        void set_on_key_ability_3(std::function<void()> callback, SDL_Keycode = SDLK_K);
-
-        /**
-         * @brief Sets the callback function for using ability 4.
-         * 
-         * @param[in] callback The callback function to set.
-         * @param[in] code The SDL key code used to trigger the callback.
-         */
-        void set_on_key_ability_4(std::function<void()> callback, SDL_Keycode = SDLK_L);
-
-        /**
-         * @brief Starts polling for key inputs
-         */
-        void start_key_polling();
+        void register_event_handler(KeyEvent event, std::function<void()> callback);
 
     private:
-        
-        /**
-         * @brief Invokes the callback corresponding to key
-         */
-        void dispatch(SDL_Keycode key); 
-
-        std::function<void()> on_key_move_down;
-        std::function<void()> on_key_move_left;
-        std::function<void()> on_key_move_right;
-        std::function<void()> on_key_jump;
-
-        std::function<void()> on_key_ability_1;
-        std::function<void()> on_key_ability_2;
-        std::function<void()> on_key_ability_3;
-        std::function<void()> on_key_ability_4;
-
-        std::function<void()> callback_list[8];
+        std::unordered_map<KeyEvent, std::function<void()>> _event_handler;
     };
 
 }

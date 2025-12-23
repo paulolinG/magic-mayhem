@@ -1,6 +1,7 @@
 #pragma once
 
-#include "game/constants.hpp"
+#include "core/constants.hpp"
+#include "game/type_aliases.hpp"
 
 namespace scene {
 
@@ -13,11 +14,26 @@ namespace scene {
 // };
 
 constexpr float world_to_screen_scale(float world_size) {
-    return world_size * PIXELS_PER_WORLD_UNIT;
+    return world_size * constants::PIXELS_PER_WORLD_UNIT;
 }
 
 constexpr float screen_to_world_scale(float screen_size)  {
-    return screen_size / PIXELS_PER_WORLD_UNIT;    
+    return screen_size / constants::PIXELS_PER_WORLD_UNIT;    
+}
+
+constexpr game::Position map_to_absolute_coordinates(
+    const game::Position &position,
+    float window_with, 
+    float window_height
+) {
+    return game::Position(
+       position._x + (window_with - world_to_screen_scale(constants::MAP_WORLD_SIZE_W)) / 2.0f,
+       position._y + (window_height - world_to_screen_scale(constants::MAP_WORLD_SIZE_H)) / 2.0f
+    );
+}
+
+constexpr float convert_y_origin_shift(float y) {
+    return constants::MAP_WORLD_SIZE_H - y;
 }
 
 // constexpr float world_to_screen_x(const Camera& cam, float world_x) {

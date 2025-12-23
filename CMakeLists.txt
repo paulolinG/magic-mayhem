@@ -35,13 +35,19 @@ set(GAME_MAPS_DIR ${CMAKE_SOURCE_DIR}/src/maps)
 # Create your game executable target as usual
 add_executable(mygame
     src/core/main.cpp
+    src/core/key_handler.cpp
+
     src/tools/surface_utils.cpp
     src/tools/texture_utils.cpp
-    src/tools/scene_utils.cpp
-    src/game/motion.cpp
+    src/tools/hitbox_loader.cpp
+
     src/game/object.cpp
     src/game/character.cpp
+    src/game/sample_mage.cpp
+    src/game/hitbox.cpp
+
     src/scene/map.cpp
+    src/scene/animation.cpp
 )
 
 # Copy assets to the output directory after building
@@ -65,5 +71,6 @@ target_link_libraries(mygame PRIVATE
   nlohmann_json::nlohmann_json
   fmt::fmt 
 )
+
 target_include_directories(mygame PRIVATE ${CMAKE_SOURCE_DIR}/include)
 target_compile_features(mygame PRIVATE cxx_std_20)

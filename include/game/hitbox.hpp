@@ -13,7 +13,7 @@ namespace game {
          * @brief Constructor to initialize hitbox with a set of boxes.
          * @param boxes The rectangles defining the hitbox.
          */
-        explicit Hitbox(const std::vector<Rectangle<int>> &boxes) : _boxes(boxes) {}
+        explicit Hitbox(const std::vector<Rectangle<float>> &boxes) : _boxes(boxes) {}
 
         /**
          * @brief Default constructor for Hitbox.
@@ -24,18 +24,18 @@ namespace game {
          * @brief Adds a rectangle to the hitbox.
          * @param box The rectangle to add.
          */
-        void addBox(const Rectangle<int> &box);
+        void add_box(const Rectangle<float> &box);
 
-        /**
-         * @brief Friend function to check collision between two hitboxes.
-         * @param a The first hitbox.
-         * @param b The second hitbox.
-         * @return True if the hitboxes collide, false otherwise.
-         */
-        friend bool collides(const Hitbox &a, const Hitbox &b);
 
-    private:
-        std::vector<Rectangle<int>> _boxes{};
+        std::vector<Rectangle<float>> _boxes{};
     };
 
+    /**
+     * @class BoundedHitbox
+     * @brief A hitbox and a bounding box to make collicion checking more efficient
+     */
+    struct BoundedHitbox {
+        Rectangle<float> _bounding_box;
+        Hitbox _hitbox;
+    };
 }

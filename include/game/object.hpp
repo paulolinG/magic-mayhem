@@ -4,7 +4,6 @@
 #include <memory>
 
 #include "game/physics.hpp"
-#include "game/motion.hpp"
 #include "game/hitbox.hpp"
 #include "game/type_aliases.hpp"
 #include "tools/texture_utils.hpp"
@@ -21,7 +20,7 @@ namespace game {
         Position position;
         Motion motion;
         Hitbox hitbox;
-        std::unique_ptr<utils::TextureProcessing> texture;
+        std::unique_ptr<utils::TextureRAII> texture;
     };
 
 }

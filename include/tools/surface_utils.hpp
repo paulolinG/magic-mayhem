@@ -32,11 +32,15 @@ namespace utils {
 
         SurfaceLock& operator=(SurfaceLock&& lock) noexcept;
 
-        Uint8* data() const { return _pixels; }
+        Uint8* data() { return _pixels; }
 
         int pitch() const { return _pitch; }
 
         int bytes_per_pixel() const { return _bpp; }
+
+        int width() const { return _surf->w; }
+
+        int height() const { return _surf->h; }
 
     private:
         SDL_Surface *_surf = nullptr;
@@ -50,19 +54,19 @@ namespace utils {
      * @class SurfaceProcessing
      * @brief A class for processing SDL_Surface objects to extract bounding rectangles.
      */
-    class SurfaceProcessing {
+    class SurfaceRAII {
     public:
         /**
          * @brief Constructor that initializes and takes owneship of a given SDL_Surface.
          * 
          * @param[in] surface A unique pointer to an SDL_Surface object.
          */
-        explicit SurfaceProcessing(const std::string &file_path);
+        explicit SurfaceRAII(const std::string &file_path);
         
         /**
          * @brief Destreuctor that cleans up the owned SDL_Surface.
          */
-        ~SurfaceProcessing();
+        ~SurfaceRAII();
 
         /**
          * @brief Extracts the bounding rectangle of the surface.
@@ -74,26 +78,29 @@ namespace utils {
         bool get_bounding_rect(Uint8 alpha_threshold, SDL_Rect &out) const;
 
         /**
-         * @brief Loads the processed surface into an SDL_Texture.
-         * 
-         * @param[in] renderer The SDL_Renderer to create the texture with.
-         * @return A pointer to the created SDL_Texture.
-         */
-        std::unique_ptr<TextureProcessing> load_to_texture(SDL_Renderer* renderer) const;
-
-        /**
-         * @brief Returns the width of the surface
-         */
-       inline int get_width() { return surface->w; }
+        * @brief Returns the width of the surface
+        * 
+        * @returns The surface width
+        */
+       int get_width() { return _surface->w; }
 
        /**
         * @brief Returns the height of the surface
+        * 
+        * @returns The surface height
         */
-       inline int get_height() { return surface->h; }
+       int get_height() { return _surface->h; }
+
+       /**
+        * @brief Returnes the underlying pointer to the surface
+        * 
+        * @returns The pointer to the SDL surface
+        */
+        SDL_Surface *get_surface() { return _surface; }
 
     private:
         /* Pointer to the SDL_Surface being processed */
-        SDL_Surface* surface;
+        SDL_Surface* _surface;
     };
 
 }

@@ -134,7 +134,12 @@ namespace game {
      * @return True if the rectangles collide, false otherwise.
      */
     template<NumericType T>
-    bool collides(const Rectangle<T> &a, const Rectangle<T> &b);
+    constexpr bool collides(const Rectangle<T> &a, const Rectangle<T> &b) {
+        return (
+            a._top_left_x < b._top_left_x + b._width && a._top_left_x + a._width > b._top_left_x &&
+            a._top_left_y > b._top_left_y - b._height && a._top_left_y - a._height < b._top_left_y
+        );
+    }
     
     /**
      * @class Circle
@@ -193,8 +198,8 @@ namespace game {
          * @param width The width of the rectangle.
          * @param height The height of the rectangle.
          */
-        constexpr Rectangle(const Vector2D<T> &top_left, float width, float height)
-            : _top_left(top_left), _width(width), _height(height) {}
+        constexpr Rectangle(T top_left_x, T top_left_y, T width, T height)
+            : _top_left_x(top_left_x), _top_left_y(top_left_y), _width(width), _height(height) {}
 
         /**
          * @brief Calculates the area of the rectangle.
@@ -220,7 +225,8 @@ namespace game {
          */
         friend bool collides<T>(const Circle<T> &circle, const Rectangle &rectangle);
 
-        Vector2D<T> _top_left{};
+        T _top_left_x;
+        T _top_left_y;
         T _width{};
         T _height{};
     };
